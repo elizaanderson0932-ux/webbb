@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn With Hiba</title>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="logo">Learn With Hiba</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#workshops">Workshops</a></li>
+            <li><a href="#insights">Insights</a></li>
+            <li><a href="#book">Book a Call</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero reveal">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>The 4 Words That Hold You Back More Than You Realise</h1>
+            <p class="hero-subtitle">Reset your mindset, align with purpose, and take inspired action</p>
+        </div>
+        <div class="hero-decor">
+            <span></span><span></span><span></span>
+        </div>
+    </section>
+
+    <!-- WORKSHOPS -->
+    <section id="workshops" class="workshops">
+        <h2 class="section-title reveal">Workshops</h2>
+        <div class="workshop-grid">
+            <div class="workshop-card reveal">
+                <h3>Fear Reset Masterclass</h3>
+                <p>Break mental blocks and step into clarity and confidence.</p>
+            </div>
+            <div class="workshop-card reveal">
+                <h3>Neuroscience of Vision Boards</h3>
+                <p>Align your mind with intention using science-backed tools.</p>
+            </div>
+            <div class="workshop-card reveal">
+                <h3>Your Next 6 Months</h3>
+                <p>Design a purposeful roadmap aligned with faith and action.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="insights" class="insights">
+        <h2 class="section-title reveal">Insights</h2>
+        <div class="insights-grid" id="insightsGrid">
+            <div class="insight-card reveal">
+                <img src="Screenshot 2025-12-24 183356.png" , alt="Insight 1">
+                <div class="insight-overlay">
+                    <p>5 things to say NO to in this Ramadan</p>
+                </div>
+            </div>
+            <div class="insight-card reveal">
+                <img src="Screenshot 2025-12-24 183455.png" alt="Insight 2">
+            </div>
+            <div class="insight-card reveal">
+                <img src="Screenshot 2025-12-24 183510.png" alt="Insight 3">
+            </div>
+        </div>
+        <div class="motif" id="nextInsight">⋯➝</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about reveal">
+        <h2 class="section-title">About Hiba</h2>
+        <p>
+            Learn With Hiba is a habit and mindset coaching space designed to help you
+            reset fear, build clarity, and move forward with faith-aligned intention.
+            Through neuroscience-backed tools and mindful reflection, growth becomes gentle,
+            grounded, and sustainable.
+        </p>
+    </section>
+
+    <!-- BOOK A CALL -->
+<section id="book" class="book reveal">
+    <div class="book-container">
+        <div class="book-content">
+            <h2 class="section-title">Book a Call</h2>
+            <p>Schedule a personal coaching session to reset your mindset and align your goals. Let’s create clarity and purpose together.</p>
+            <a href="mailto:info@learnwithhiba.com" class="book-btn">Book Now</a>
+        </div>
+        <div class="book-decor">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+</section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>info@learnwithhiba.com</p>
+        <span>Dream Big • Make It Happen</span>
+    </footer>
+
+    <!-- JS -->
+    <script>
+        // Smooth scroll for links
+        const navLinks = document.querySelectorAll('.nav-links a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                const offset = 70; // navbar height
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = target.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+                window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                if (window.innerWidth < 900) {
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Hamburger menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-links');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Scroll reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.15 });
+        reveals.forEach(el => observer.observe(el));
+
+        // Insights slider
+        const insightsGrid = document.getElementById('insightsGrid');
+        const nextButton = document.getElementById('nextInsight');
+        const insightImages = [
+            "Screenshot 2025-12-24 183356.png",
+            "Screenshot 2025-12-24 183455.png",
+            "Screenshot 2025-12-24 183510.png",
+            "Screenshot 2025-12-24 183638.png",
+            "Screenshot 2025-12-24 183650.png",
+        ];
+        let currentIndex = 0;
+        nextButton.addEventListener('click', () => {
+            currentIndex++;
+            if (currentIndex + 2 >= insightImages.length) currentIndex = 0;
+            const cards = insightsGrid.querySelectorAll('.insight-card img');
+            cards.forEach((img, idx) => {
+                img.style.opacity = 0;
+                setTimeout(() => {
+                    img.src = insightImages[(currentIndex + idx) % insightImages.length];
+                    img.style.opacity = 1;
+                }, 200);
+            });
+        });
+    </script>
+
+</body>
+
+</html>
